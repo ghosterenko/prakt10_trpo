@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\st310-05\\Desktop\\prakt9_10_trpo-main\\prakt8.csproj",
+      "projectUniqueName": "C:\\Users\\st310-05\\Desktop\\prakt10\\prakt8.csproj",
       "projectName": "prakt8",
-      "projectPath": "C:\\Users\\st310-05\\Desktop\\prakt9_10_trpo-main\\prakt8.csproj",
+      "projectPath": "C:\\Users\\st310-05\\Desktop\\prakt10\\prakt8.csproj",
       "packagesPath": "C:\\Users\\st310-05\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\st310-05\\Desktop\\prakt9_10_trpo-main\\obj\\",
+      "outputPath": "C:\\Users\\st310-05\\Desktop\\prakt10\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

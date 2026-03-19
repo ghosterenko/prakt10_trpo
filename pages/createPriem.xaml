@@ -4,21 +4,62 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:prakt8.pages"
+      xmlns:validators="clr-namespace:prakt8.ValidationRules"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="createPriem">
     
     <StackPanel x:Name="createsp" Style="{DynamicResource spVert}">
         <Label Content="Фамилия"/>
-        <TextBox Text="{Binding Surname, Mode=OneWayToSource}"/>
+        <TextBox>
+            <TextBox.Text>
+                <Binding Path="Surname" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Имя"/>
-        <TextBox Text="{Binding Name, Mode=OneWayToSource}"/>
+        <TextBox>
+            <TextBox.Text>
+                <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Отчество"/>
-        <TextBox Text="{Binding Middlename, Mode=OneWayToSource}"/>
+        <TextBox>
+            <TextBox.Text>
+                <Binding Path="Middlename" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Дата рождения"/>
-        <DatePicker Text="{Binding Bday, Mode=OneWayToSource}"/>
+        <DatePicker>
+            <DatePicker.Text>
+                <Binding Path="Bday">
+                    <Binding.ValidationRules>
+                        <validators:DateTimeValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </DatePicker.Text>
+        </DatePicker>
         <Label Content="Номер телефона"/>
-        <TextBox Text="{Binding PhoneNumber, Mode=OneWayToSource}"/>
+        <TextBox>
+            <TextBox.Text>
+                <Binding Path="PhoneNumber" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:phoneNumberValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
 
         <Button Content="Создать" Click="Button_Click"/>
         <Button x:Name="exitBtn" Content="Назад" Click="exitBtn_Click"/>

@@ -34,6 +34,15 @@
                     <StackPanel Style="{DynamicResource spVert}">
                         <StackPanel Style="{DynamicResource spHoriz}">
                             <Label Content="ФИО: "/>
+                            <Label>
+                                <Label.Content>
+                                    <MultiBinding StringFormat="{}{0} {1}">
+                                        <Binding Path="Surname"/>
+                                        <Binding Path="Name"/>
+                                        <Binding Path="Middlename"/>
+                                    </MultiBinding>
+                                </Label.Content>
+                            </Label>
                             <Label Content="{Binding Surname}"/>
                             <Label Content="{Binding Name}"/>
                             <Label Content="{Binding Middlename}"/>
@@ -44,7 +53,7 @@
                         </StackPanel>
                         <StackPanel Style="{DynamicResource spHoriz}">
                             <Label Content="Номер телефона: "/>
-                            <Label Content="{Binding PhoneNumber, StringFormat={}{0:}}"/>
+                            <Label Content="{Binding PhoneNumber, StringFormat={}{0:### ### ## ##}}"/>
                         </StackPanel>
                     </StackPanel>
                 </DataTemplate>

@@ -4,16 +4,41 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:prakt8.pages"
+      xmlns:validators="clr-namespace:prakt8.ValidationRules"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="register">
     <StackPanel x:Name="regDoc" Style="{DynamicResource spVert}">
         <Label Content="Фамилия"/>
-        <TextBox x:Name="surnameTb" Text="{Binding Surname, Mode=OneWayToSource}"/>
+        <TextBox x:Name="surnameTb">
+            <TextBox.Text>
+                <Binding Path="Surname" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Имя"/>
-        <TextBox x:Name="nameTb" Text="{Binding Name, Mode=OneWayToSource}"/>
+        <TextBox x:Name="nameTb">
+            <TextBox.Text>
+                <Binding Path="Name" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Отчество"/>
-        <TextBox x:Name="middleTb" Text="{Binding Middlename, Mode=OneWayToSource}"/>
+        <TextBox x:Name="middleTb">
+            <TextBox.Text>
+                <Binding Path="Middlename" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:StringValidation/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
         <Label Content="Специальность"/>
         <TextBox x:Name="specTb" Text="{Binding Spec, Mode=OneWayToSource}"/>
         <Label Content="Пароль"/>
